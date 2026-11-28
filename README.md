@@ -214,3 +214,5 @@ Licensed under the [MIT License](LICENSE).
     <img alt="Spotifast GitHub stars over time" src="https://api.star-history.com/chart?repos=crmne/spotifast&amp;type=date">
   </picture>
 </a>
+
+<!-- Test edit: made by Claude to check that README.md can be changed. -->
