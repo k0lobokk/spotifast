@@ -332,7 +332,7 @@ impl Stats {
         };
         let today = jiff::Timestamp::from_second(now)
             .unwrap_or(jiff::Timestamp::UNIX_EPOCH)
-            .to_zoned(zone.clone());
+            .to_zoned_datetime(zone.clone());
         let today_number = day_number(&zone, today.timestamp());
         let today_month = month_number(&today);
         let mut ages: HashMap<i64, u32> = HashMap::new();
@@ -366,7 +366,7 @@ impl Stats {
                 listen.ms
             });
             if let Ok(at) = jiff::Timestamp::from_second(listen.at) {
-                let local = at.to_zoned(zone.clone());
+                let local = at.to_zoned_datetime(zone.clone());
                 days.push(day_number(&zone, at));
                 let age = match step {
                     Step::Day => today_number - day_number(&zone, at),
@@ -468,12 +468,12 @@ fn day_number(zone: &jiff::tz::TimeZone, at: jiff::Timestamp) -> i64 {
     local.div_euclid(DAY)
 }
 
-fn month_number(local: &jiff::Zoned) -> i64 {
+fn month_number(local: &jiff::ZonedDateTime) -> i64 {
     i64::from(local.year()) * 12 + i64::from(local.month()) - 1
 }
 
 /// The bar `age` steps before today's, with `plays` in it.
-fn bucket(today: &jiff::Zoned, step: Step, age: i64, plays: u32) -> Bucket {
+fn bucket(today: &jiff::ZonedDateTime, step: Step, age: i64, plays: u32) -> Bucket {
     let date = today.date();
     let day = |date: Option<jiff::civil::Date>| {
         date.map(|date| date.strftime("%d.%m").to_string())

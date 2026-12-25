@@ -147,7 +147,7 @@ pub fn page(app: &mut App, ui: &mut egui::Ui) {
                 }
             })
             .collect();
-        let local_now = jiff::Zoned::now();
+        let local_now = jiff::ZonedDateTime::now();
         bars(
             ui,
             app,

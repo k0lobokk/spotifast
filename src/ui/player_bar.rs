@@ -450,7 +450,7 @@ pub(super) fn holiday_season(ctx: &egui::Context) -> bool {
     {
         return season;
     }
-    let today = jiff::Zoned::now().date();
+    let today = jiff::ZonedDateTime::now().date();
     let season = today.month() == 12 || (today.month() == 1 && today.day() <= 15);
     ctx.data_mut(|data| data.insert_temp(id, (now, season)));
     season
