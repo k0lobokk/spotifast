@@ -37791,9 +37791,6 @@ mod tests {
         );
     }
 
-    /// Untimed lyrics while paused must stop asking for immediate repaints once
-    /// positioned, both in the side panel and in full screen, including at the
-    /// start and end of a track and for short lyrics that fit in view.
     #[test]
     fn the_dock_icon_goes_only_while_the_menu_bar_item_stays() {
         assert!(super::shows_in_dock(true, true));
